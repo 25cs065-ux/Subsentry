@@ -150,6 +150,7 @@ Copy-paste this row at the **end of the table** and fill your details:
 
 | <img src="https://github.com/VincentciusRafael.png?size=80" width="48" alt="VincentciusRafael avatar"> | **Vincentcius Rafael** | Undergraduate Information Systems student exploring full-stack development, AI, and open source. | [@VincentciusRafael](https://github.com/VincentciusRafael) |
 | <img src="https://github.com/kiyansh13karan.png?size=80" width="48" alt="kiyansh13karan avatar"> | **Karan Nayal** | Code is poetry; bugs are drama. Exploring full-stack development and open source. | [@kiyansh13karan](https://github.com/kiyansh13karan) |
+| <img src="https://github.com/25cs065-ux.png?size=80" width="48" alt="25cs065-ux avatar"> | **Khushi Patel** | Second-year B.Tech CSE student at CHARUSAT, passionate about AI, software development, problem-solving, and building real-world projects. Exploring open source and always eager to learn new technologies. | [@25cs065-ux](https://github.com/25cs065-ux) |
 
 ---
 
