@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import CandidateReviewList from '../../components/gmail/CandidateReviewList';
 import GmailSync from '../../components/gmail/GmailSync';
+import DangerZone from '../../components/settings/DangerZone';
 import { clearSyncProgress } from '../../components/gmail/GmailSyncPanel';
 import DashboardLayout from '../components/DashboardLayout';
 
@@ -627,6 +628,39 @@ function SettingsContent() {
     }
   };
 
+  const handleDataDeleted = () => {
+    try {
+      Object.keys(localStorage)
+        .filter((key) => key.startsWith(`subsentry:gmail-sync:${userId}:`))
+        .forEach((key) => localStorage.removeItem(key));
+    } catch {
+      // Storage can be blocked, in which case nothing was saved.
+    }
+    clearSyncProgress(status?.email);
+    setStatus({ connected: false });
+    setTokenWarning(false);
+    setError(null);
+    setEmails([]);
+    setVerifiedEmails([]);
+    setParsedCount(null);
+    setSaveResult(null);
+    setSyncProgress((prev) => ({
+      ...prev,
+      pagesScanned: 0,
+      scannedCount: 0,
+      newCandidatesCount: 0,
+      skippedDuplicatesCount: 0,
+      totalEstimate: 0,
+      nextPageToken: null,
+      hasStarted: false,
+      completed: false,
+      pausedForRetry: false,
+    }));
+    setUpcomingAlerts([]);
+    setCandidateRefresh((value) => value + 1);
+    refreshAlertRules((version) => version + 1);
+  };
+
   const gmailNotice: GmailNotice | undefined = tokenWarning
     ? {
         message: 'Your Gmail access has expired or was revoked. Reconnect Gmail to keep scanning.',
@@ -1052,6 +1086,8 @@ function SettingsContent() {
             </div>
           </div>
         )}
+
+        <DangerZone apiBase={API_BASE_URL} getToken={getToken} onDeleted={handleDataDeleted} />
       </div>
     </DashboardLayout>
   );
